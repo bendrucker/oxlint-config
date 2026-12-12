@@ -31,12 +31,20 @@
     // Bracket access defeats the property-rename and typo safety that dot
     // notation gets from the compiler.
     "typescript/dot-notation": "error",
+    // `{}` admits every non-nullish value, not an empty object.
+    "typescript/no-empty-object-type": "error",
     "typescript/explicit-module-boundary-types": "error",
     "typescript/no-explicit-any": "error",
+    // `import { type X }` still leaves a runtime import of the module
+    // behind under verbatimModuleSyntax.
+    "typescript/no-import-type-side-effects": "error",
     // An explicit annotation that drifts from the initializer's real type
     // is still accepted, so the mismatch goes unnoticed.
     "typescript/no-inferrable-types": "error",
     "typescript/no-non-null-assertion": "error",
+    // `x! ?? y` asserts away the very case the fallback handles.
+    "typescript/no-non-null-asserted-nullish-coalescing": "error",
+    "typescript/no-require-imports": "error",
     "typescript/no-unnecessary-condition": ["error", { "allowConstantLoopConditions": "always" }],
     // An `as` cast to a non-nullable type can drift from the operand's real
     // type across a refactor without the compiler re-checking it, the way

@@ -85,17 +85,24 @@
     "no-template-curly-in-string": "warn",
     // An assignment overwritten before it's ever read wastes the write.
     "no-useless-assignment": "error",
+    // `var` hoists to the function and ignores block scope.
+    "no-var": "error",
     // Repeating the key and value name is an easy source of a copy-paste
     // mismatch between the two.
     "object-shorthand": "error",
     // A `let` nobody reassigns means a future accidental reassignment goes
     // uncaught.
     "prefer-const": "error",
+    // `Object.hasOwn` also works on objects that shadow or lack `hasOwnProperty`.
+    "prefer-object-has-own": "error",
     "prefer-object-spread": "error",
     "prefer-template": "error",
     // A circular import loads with a partially-initialized binding, and
     // which side resolves first depends on import order.
     "import/no-cycle": "error",
+    // `x | y` in a condition, or `x || 0` written as `x | 0`, is usually a
+    // mistyped logical operator.
+    "oxc/bad-bitwise-operator": "error",
     "import/no-namespace": "error",
     "promise/avoid-new": "error",
     // A promise chain with no catch and no return lets a rejection disappear
@@ -118,11 +125,14 @@
     // A `.reduce()` accumulator's shape lives inside the callback, so a
     // reader has to simulate the whole loop to see what's being built.
     "unicorn/no-array-reduce": "error",
+    // `.flat(2)` leaves the reader to work out why the depth is 2.
+    "unicorn/no-magic-array-flat-depth": "error",
     // Positional holes in a destructure leave it unclear which index each
     // name binds to as the array shifts.
     "unicorn/no-unreadable-array-destructuring": "error",
     // Reassigning a parameter to fill in a missing value hides the
     // fallback in the function body instead of the signature.
+    "unicorn/prefer-array-index-of": "error",
     "unicorn/prefer-default-parameters": "error",
     "unicorn/prefer-export-from": "error",
     // `.indexOf() !== -1` leaks a numeric index nobody uses, and `> -1`
@@ -142,6 +152,8 @@
     "unicorn/prefer-optional-catch-binding": "error",
     "unicorn/prefer-spread": "error",
     "unicorn/prefer-string-raw": "error",
+    // A JSON round trip drops `undefined`, `Date`, `Map`, and `Set`.
+    "unicorn/prefer-structured-clone": "error",
     // An if/else that only assigns or returns duplicates the branch target for what is one expression.
     "unicorn/prefer-ternary": "error",
     // The vitest plugin matches the Jest-style API shape, not the import, so it
