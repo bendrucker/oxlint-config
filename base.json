@@ -27,7 +27,6 @@
     // return `T | undefined`.
     "unicorn/no-useless-undefined": "off",
     "unicorn/escape-case": "off",
-    "unicorn/no-hex-escape": "off",
     // Matches any `.catch(...)` call at the top level, including zod's
     // `.catch(fallback)` schema method.
     "unicorn/prefer-top-level-await": "off",
@@ -66,9 +65,15 @@
     "no-underscore-dangle": ["error", { "allow": ["__typename", "__dirname", "__filename"] }],
 
     // Style, restriction, and nursery rules, opted into one at a time.
+    // A brace-less body invites a second statement that reads as guarded but isn't.
+    "curly": "error",
     // A switch missing a default leaves a new case value unhandled, falling through silently.
     "default-case": "error",
-    "no-duplicate-imports": "error",
+    // Type-only imports sit apart from value imports, as consistent-type-specifier-style requires.
+    "no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }],
+    // Output goes through a logger. A CLI entry point overrides this in its
+    // own repo, where printing is the program's job.
+    "no-console": "error",
     "no-empty": "error",
     // An empty function body stands in for logic that was never written,
     // so a caller invoking it gets silence instead of an error.
@@ -85,17 +90,26 @@
     "no-template-curly-in-string": "warn",
     // An assignment overwritten before it's ever read wastes the write.
     "no-useless-assignment": "error",
+    // `var` hoists to the function and ignores block scope.
+    "no-var": "error",
     // Repeating the key and value name is an easy source of a copy-paste
     // mismatch between the two.
     "object-shorthand": "error",
     // A `let` nobody reassigns means a future accidental reassignment goes
     // uncaught.
     "prefer-const": "error",
+    // `Object.hasOwn` also works on objects that shadow or lack `hasOwnProperty`.
+    "prefer-object-has-own": "error",
     "prefer-object-spread": "error",
     "prefer-template": "error",
     // A circular import loads with a partially-initialized binding, and
     // which side resolves first depends on import order.
     "import/no-cycle": "error",
+    // `x | y` in a condition, or `x || 0` written as `x | 0`, is usually a
+    // mistyped logical operator.
+    "oxc/bad-bitwise-operator": "error",
+    // One spelling for type-only imports: `import type { X }`.
+    "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
     "import/no-namespace": "error",
     "promise/avoid-new": "error",
     // A promise chain with no catch and no return lets a rejection disappear
@@ -118,12 +132,19 @@
     // A `.reduce()` accumulator's shape lives inside the callback, so a
     // reader has to simulate the whole loop to see what's being built.
     "unicorn/no-array-reduce": "error",
+    // `\u001b` names the code point that `\x1b` abbreviates.
+    "unicorn/no-hex-escape": "error",
+    // `.flat(2)` leaves the reader to work out why the depth is 2.
+    "unicorn/no-magic-array-flat-depth": "error",
     // Positional holes in a destructure leave it unclear which index each
     // name binds to as the array shifts.
     "unicorn/no-unreadable-array-destructuring": "error",
     // Reassigning a parameter to fill in a missing value hides the
     // fallback in the function body instead of the signature.
+    "unicorn/prefer-array-index-of": "error",
     "unicorn/prefer-default-parameters": "error",
+    // `Number.isNaN` and friends skip the coercion the globals perform.
+    "unicorn/prefer-number-properties": "error",
     "unicorn/prefer-export-from": "error",
     // `.indexOf() !== -1` leaks a numeric index nobody uses, and `> -1`
     // misclassifies an `.indexOf()` result of 0.
@@ -141,9 +162,13 @@
     // even from logs.
     "unicorn/prefer-optional-catch-binding": "error",
     "unicorn/prefer-spread": "error",
+    "unicorn/numeric-separators-style": "error",
     "unicorn/prefer-string-raw": "error",
+    // A JSON round trip drops `undefined`, `Date`, `Map`, and `Set`.
+    "unicorn/prefer-structured-clone": "error",
     // An if/else that only assigns or returns duplicates the branch target for what is one expression.
     "unicorn/prefer-ternary": "error",
+    "unicorn/text-encoding-identifier-case": "error",
     // The vitest plugin matches the Jest-style API shape, not the import, so it
     // covers bun:test and node:test suites too. These two read source prose and
     // ordinary loops as tests, so they run only over test files.
