@@ -69,7 +69,8 @@
     "curly": "error",
     // A switch missing a default leaves a new case value unhandled, falling through silently.
     "default-case": "error",
-    "no-duplicate-imports": "error",
+    // Type-only imports sit apart from value imports, as consistent-type-specifier-style requires.
+    "no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }],
     // Output goes through a logger. A CLI entry point overrides this in its
     // own repo, where printing is the program's job.
     "no-console": "error",
