@@ -4,7 +4,11 @@
   "description": "Shared Oxlint presets",
   "license": "MIT",
   "repository": "github:bendrucker/oxlint-config",
-  "files": ["base.json", "typescript.json", "bun.json"],
+  "files": [
+    "base.json",
+    "typescript.json",
+    "bun.json"
+  ],
   "exports": {
     "./base.json": "./base.json",
     "./typescript.json": "./typescript.json",
@@ -20,5 +24,8 @@
   "devDependencies": {
     "oxlint": "1.94.0",
     "oxlint-tsgolint": "7.0.2008"
+  },
+  "dependencies": {
+    "@nkzw/oxlint-config": "4.2.1"
   }
 }

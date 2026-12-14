@@ -1,5 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
+  // Rules adapted from dmmulroy/anti-slop. They reject type assertions and
+  // contracts that claim more than the code knows.
+  "jsPlugins": [{ "name": "quality", "specifier": "@nkzw/oxlint-config/quality/index.js" }],
   "rules": {
     // The pedantic category in base.json turns on the type-aware rules
     // (no-unsafe-*, strict-void-return, switch-exhaustiveness-check, ...),
@@ -28,6 +31,8 @@
     // versus which ones were bolted on to silence the compiler.
     "typescript/consistent-type-assertions": "error",
     "typescript/consistent-type-definitions": "error",
+    // A type-only import marked `type` is erased, so it never loads the module.
+    "typescript/consistent-type-imports": "error",
     // Bracket access defeats the property-rename and typo safety that dot
     // notation gets from the compiler.
     "typescript/dot-notation": "error",
@@ -76,7 +81,24 @@
     ],
     // A catch callback's error parameter typed as anything but unknown lets
     // its properties be read without confirming the rejection has that shape.
-    "typescript/use-unknown-in-catch-callback-variable": "error"
+    "typescript/use-unknown-in-catch-callback-variable": "error",
+
+    // `as unknown as T` asserts a type with no evidence for it.
+    "quality/no-chained-type-assertions": "error",
+    // `...(x ? { a } : {})` and `a: x ? v : undefined` mean the same here, so
+    // keep one spelling.
+    "quality/no-conditional-empty-object-spread": "error",
+    "quality/no-reduce-accumulator-copy": "error",
+    "quality/no-reflect-apply": "error",
+    "quality/no-reflect-get": "error",
+    // A function typed to return `unknown` leaves every caller to parse it.
+    // Parse once at the boundary and return the parsed type.
+    "quality/no-unknown-returns": "error",
+    "quality/no-unknown-type-aliases": "error",
+    // `Record<string, unknown>` as a contract says nothing about the values.
+    // Name the shape, or parse it with a schema.
+    "quality/no-unsafe-dictionary-type": "error",
+    "quality/no-widen-then-assert": "error"
   },
   "overrides": [
     {
